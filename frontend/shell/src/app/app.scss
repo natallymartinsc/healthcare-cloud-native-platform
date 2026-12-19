@@ -1,0 +1,23 @@
+.toolbar {
+  gap: 24px;
+}
+
+.brand {
+  font-weight: 600;
+}
+
+nav .active {
+  text-decoration: underline;
+}
+
+.disclaimer {
+  padding: 6px 24px;
+  font-size: 0.85rem;
+  background: var(--mat-sys-surface-container);
+}
+
+.content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}

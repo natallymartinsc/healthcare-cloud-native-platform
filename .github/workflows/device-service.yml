@@ -1,0 +1,23 @@
+name: device-service
+
+on:
+  pull_request:
+    paths:
+      - services/device-service/**
+      - .github/workflows/device-service.yml
+      - .github/workflows/_dotnet-service.yml
+  push:
+    branches: [main]
+    paths:
+      - services/device-service/**
+      - .github/workflows/device-service.yml
+      - .github/workflows/_dotnet-service.yml
+
+permissions:
+  contents: read
+
+jobs:
+  pipeline:
+    uses: ./.github/workflows/_dotnet-service.yml
+    with:
+      service: device-service

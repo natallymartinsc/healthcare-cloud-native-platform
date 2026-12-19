@@ -1,0 +1,11 @@
+<mat-toolbar class="toolbar">
+  <span class="brand">Healthcare Platform</span>
+  <nav>
+    <a mat-button routerLink="/patients" routerLinkActive="active">Patients</a>
+    <a mat-button routerLink="/devices" routerLinkActive="active">Devices</a>
+  </nav>
+</mat-toolbar>
+<div class="disclaimer" role="note">Educational project with synthetic data only. Not a medical device.</div>
+<main class="content">
+  <router-outlet />
+</main>
