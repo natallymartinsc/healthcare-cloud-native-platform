@@ -9,8 +9,18 @@ lab results) in both batch and real time.
 
 ## Status
 
-**Phase 0 — Discovery and Architecture (not started).** No application code yet.
+**Phase 0 — Discovery and Architecture: drafts under review.** No application code yet.
 See [`PROJECT_STATUS.md`](PROJECT_STATUS.md) for the current state.
+
+## Documentation
+
+- [Requirements, MVP and acceptance criteria](docs/specifications/01-overview-and-requirements.md)
+- [Architecture diagrams](docs/architecture/01-architecture.md)
+- [Technology selection](docs/architecture/02-technology-selection.md)
+- [Architecture Decision Records](docs/adr/README.md)
+- [Backlog and roadmap](docs/specifications/02-backlog-and-roadmap.md)
+- [Resources and risks](docs/architecture/03-resources-and-risks.md) · [Environment assessment](docs/architecture/00-environment-assessment.md)
+- [Repository conventions](docs/architecture/04-repository-conventions.md) · [Learning roadmap](docs/tutorials/00-learning-roadmap.md)
 
 ## Planned technology stack
 
@@ -31,6 +41,7 @@ experimental features as the project progresses.
 ## Repository layout
 
 ```
+contracts/           Avro schemas and OpenAPI documents
 frontend/            Angular shell + microfrontends + design system
 services/            Microservices and API gateway
 data-engineering/    Generators, Kafka, Spark batch/streaming, Delta Lake, data quality, perf labs
