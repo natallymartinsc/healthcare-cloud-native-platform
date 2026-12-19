@@ -2,7 +2,7 @@
 # Multi-stage build: the SDK image (large) only builds; the runtime image ships the app.
 FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine3.23 AS build
 WORKDIR /src
-COPY global.json Directory.Build.props Directory.Packages.props ./
+COPY global.json Directory.Build.props Directory.Packages.props .editorconfig ./
 # Copy project files first so "dotnet restore" is cached until dependencies change.
 COPY src/Healthcare.Patients.Api/*.csproj src/Healthcare.Patients.Api/
 COPY src/Healthcare.Patients.Application/*.csproj src/Healthcare.Patients.Application/

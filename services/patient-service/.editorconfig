@@ -1,0 +1,4 @@
+# Service-local settings: this folder is the Docker build context, so the repository-root
+# .editorconfig is not visible inside image builds.
+[**/Migrations/*.cs]
+generated_code = true
