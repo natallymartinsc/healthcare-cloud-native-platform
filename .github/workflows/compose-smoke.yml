@@ -1,0 +1,39 @@
+# End-to-end check of the Compose "core" profile (P1-AC-05): build everything, wait for health
+# checks, then exercise the APIs through the gateway and the web server.
+name: compose-smoke
+
+on:
+  pull_request:
+    paths:
+      - services/**
+      - frontend/**
+      - infrastructure/docker/**
+      - docker-compose.yml
+      - scripts/smoke-test.sh
+      - .github/workflows/compose-smoke.yml
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Generate throwaway credentials for this run
+        run: |
+          {
+            echo "POSTGRES_PASSWORD=$(openssl rand -hex 16)"
+            echo "PATIENT_DB_PASSWORD=$(openssl rand -hex 16)"
+            echo "DEVICE_DB_PASSWORD=$(openssl rand -hex 16)"
+          } > .env
+      - run: docker compose --profile core up -d --build --wait --wait-timeout 300
+      - run: scripts/smoke-test.sh
+      - name: Container memory usage
+        if: always()
+        run: docker stats --no-stream --format 'table {{.Name}}\t{{.MemUsage}}\t{{.CPUPerc}}'
+      - name: Logs on failure
+        if: failure()
+        run: docker compose --profile core logs --tail=200
+      - if: always()
+        run: docker compose --profile core down -v

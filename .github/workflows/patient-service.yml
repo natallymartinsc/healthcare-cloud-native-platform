@@ -1,0 +1,23 @@
+name: patient-service
+
+on:
+  pull_request:
+    paths:
+      - services/patient-service/**
+      - .github/workflows/patient-service.yml
+      - .github/workflows/_dotnet-service.yml
+  push:
+    branches: [main]
+    paths:
+      - services/patient-service/**
+      - .github/workflows/patient-service.yml
+      - .github/workflows/_dotnet-service.yml
+
+permissions:
+  contents: read
+
+jobs:
+  pipeline:
+    uses: ./.github/workflows/_dotnet-service.yml
+    with:
+      service: patient-service

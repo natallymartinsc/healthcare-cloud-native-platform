@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Healthcare.Gateway/Healthcare.Gateway.csproj" />
+  <Project Path="tests/Healthcare.Gateway.Tests/Healthcare.Gateway.Tests.csproj" />
+</Solution>

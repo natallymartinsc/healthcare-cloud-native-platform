@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Healthcare.Devices.Domain\Healthcare.Devices.Domain.csproj" />
+  </ItemGroup>
+</Project>
